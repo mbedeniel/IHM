@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE grammar PUBLIC "-//W3C//DTD GRAMMAR 1.0//EN"
+                "grammar.dtd">
+<!-- Grammar of the multimodal fusion project (lab 3-5), FR.
+     Output: action=<A> where=<W> form=<F> color=<C> localisation=<L> order=<CL|LC>
+     Every part is optional (it may be given by a gesture or come in another
+     utterance); colour and localisation may be said in both orders. -->
+<grammar  version="1.0"
+          mode ="voice"
+          xmlns="http://www.w3.org/2001/06/grammar"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.w3.org/2001/06/grammar
+                              grammar.xsd"
+          xml:lang="fr-FR" root="Speech_Recognition" tag-format="semantics/1.0">
+
+	<rule id="Speech_Recognition" scope="public">
+		<ruleref special="GARBAGE"/>
+		<item repeat="0-1"> <ruleref uri="#action"/> <tag> out.action = rules.action; </tag></item>
+		<item repeat="0-1"> <ruleref uri="#pointage"/> <tag> out.pointage = rules.pointage; </tag></item>
+		<item repeat="0-1"> <ruleref uri="#forme"/> <tag> out.forme = rules.forme; </tag></item>
+		<one-of>
+			<item>
+				<item repeat="0-1"> <ruleref uri="#couleur"/> <tag> out.couleur = rules.couleur; </tag></item>
+				<item repeat="0-1"> <ruleref uri="#localisation"/> <tag> out.localisation = rules.localisation; </tag></item>
+				<tag> out.ordre = "CL"; </tag>
+			</item>
+			<item>
+				<ruleref uri="#localisation"/> <tag> out.localisation = rules.localisation; </tag>
+				<ruleref uri="#couleur"/> <tag> out.couleur = rules.couleur; </tag>
+				<tag> out.ordre = "LC"; </tag>
+			</item>
+		</one-of>
+		<ruleref special="GARBAGE"/>
+
+		<tag> out = "action=" + out.action + " where=" + out.pointage + " form=" + out.forme + " color=" + out.couleur + " localisation=" + out.localisation + " order=" + out.ordre; </tag>
+	</rule>
+
+	<rule id="action">
+		<one-of>
+			<item> créer <tag> out = "CREATE"; </tag></item>
+			<item> dessiner <tag> out = "CREATE"; </tag></item>
+			<item> tracer <tag> out = "CREATE"; </tag></item>
+
+			<item> déplacer <tag> out = "MOVE"; </tag></item>
+			<item> bouger <tag> out = "MOVE"; </tag></item>
+			<item> mets <tag> out = "MOVE"; </tag></item>
+			<item> mettre <tag> out = "MOVE"; </tag></item>
+
+			<item> supprimer <tag> out = "DELETE"; </tag></item>
+			<item> effacer <tag> out = "DELETE"; </tag></item>
+
+			<item> annuler <tag> out = "CANCEL"; </tag></item>
+		</one-of>
+	</rule>
+
+	<rule id="pointage">
+		<one-of>
+			<item> cet objet <tag> out = "THIS"; </tag></item>
+			<item> cette forme <tag> out = "THIS"; </tag></item>
+			<item> ça <tag> out = "THIS"; </tag></item>
+			<item> ce <tag> out = "THIS"; </tag></item>
+			<item> cet <tag> out = "THIS"; </tag></item>
+			<item> cette <tag> out = "THIS"; </tag></item>
+		</one-of>
+	</rule>
+
+	<rule id="forme">
+		<item repeat="0-1"><one-of><item>un</item><item>une</item><item>le</item></one-of></item>
+		<one-of>
+			<item> rectangle <tag> out = "RECTANGLE"; </tag></item>
+			<item> carré <tag> out = "RECTANGLE"; </tag></item>
+			<item> cercle <tag> out = "CIRCLE"; </tag></item>
+			<item> rond <tag> out = "CIRCLE"; </tag></item>
+			<item> triangle <tag> out = "TRIANGLE"; </tag></item>
+			<item> losange <tag> out = "DIAMOND"; </tag></item>
+		</one-of>
+	</rule>
+
+	<rule id="couleur">
+		<one-of>
+			<item> rouge <tag> out = "RED"; </tag></item>
+			<item> vert <tag> out = "GREEN"; </tag></item>
+			<item> bleu <tag> out = "BLUE"; </tag></item>
+			<item> de cette couleur <tag> out = "THIS_COLOR"; </tag></item>
+			<item> de la même couleur <tag> out = "THIS_COLOR"; </tag></item>
+		</one-of>
+	</rule>
+
+	<rule id="localisation">
+		<one-of>
+			<item> ici <tag> out = "THERE"; </tag></item>
+			<item> là <tag> out = "THERE"; </tag></item>
+			<item> à cet endroit <tag> out = "THERE"; </tag></item>
+		</one-of>
+	</rule>
+</grammar>
