@@ -5,7 +5,8 @@ Create, move and delete shapes on a button-less palette by combining **speech** 
 [lab3-5_fusion.md](https://github.com/truillet/upssitech/blob/master/SRI/5A/IHM/TP/lab3-5_fusion.md).
 
 The design (chronograms, state machine, state/event matrix, data structure, class diagram)
-is in [RAPPORT.md](RAPPORT.md).
+is in [RAPPORT.md](RAPPORT.md). A French PDF of the report, including these launch
+instructions, is in [RAPPORT.pdf](RAPPORT.pdf).
 
 ## Run
 
@@ -68,13 +69,15 @@ Ivy visionneur can be connected to `127.255.255.255:2010`.
 
 ## Try
 
+The speech grammar is in French; the meaning of each phrase is given in parentheses.
+
 | Say | Draw | Click | Result |
 |---|---|---|---|
-| "créer" … "rouge ici" | rectangle | place | red rectangle there |
-| "créer un cercle ici de cette couleur" | – | place, then a shape | circle with that shape's colour |
-| "ce rectangle rouge" … "ici" | arrow | shape, place | moves the red rectangle |
-| "mets ça ici" | – | shape, place | moves it |
+| "créer" … "rouge ici" (create … red here) | rectangle | place | red rectangle there |
+| "créer un cercle ici de cette couleur" (create a circle here of this colour) | – | place, then a shape | circle with that shape's colour |
+| "ce rectangle rouge" … "ici" (this red rectangle … here) | arrow | shape, place | moves the red rectangle |
+| "mets ça ici" (put that there) | – | shape, place | moves it |
 | – | cross | shape | deletes it |
-| "annuler" | | | cancels the current command |
+| "annuler" (cancel) | | | cancels the current command |
 
 A command that uses only one modality is refused (lab constraint).

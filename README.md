@@ -6,13 +6,15 @@ all agents communicating over the [Ivy](https://github.com/truillet/ivy) softwar
 
 | Folder | Content |
 |---|---|
-| [FusionMultimodale/](FusionMultimodale/) | **Lab 3-5** – multimodal fusion engine ("put that there"): fusion engine, button-less palette, speech simulator, launcher, report ([RAPPORT.md](FusionMultimodale/RAPPORT.md)) |
+| [FusionMultimodale/](FusionMultimodale/) | **Lab 3-5** – multimodal fusion engine ("put that there"): fusion engine, button-less palette, speech simulator, launcher, report ([RAPPORT.md](FusionMultimodale/RAPPORT.md), French PDF: [RAPPORT.pdf](FusionMultimodale/RAPPORT.pdf)) |
 | [NDollarRecognizer/](NDollarRecognizer/) | **Lab 2** – $N multistroke gesture recognizer, Ivy agent with gesture learning |
 | [OneDollarIvy/](OneDollarIvy/) | $1 gesture recognizer (Python version provided by the course) |
 | [Palette/](Palette/) | Drawing palette in pygame (shape classes reused by the fusion palette) |
 | [sra5/](sra5/) | Speech recognition agent (course binary) + grammars, incl. `grammaire_fusion.grxml` |
 | [ppilot5/](ppilot5/) | Speech synthesis agent (course binary) |
-| `chronogramme*.eddx` | Chronograms of the multimodal commands (EdrawMax) |
+| [demo.mp4](demo.mp4) | Demo video of the fusion project |
+
+The chronograms of the multimodal commands are in [RAPPORT.md, section 4](FusionMultimodale/RAPPORT.md#4-timing--chronograms).
 
 ## Setup (Windows)
 
