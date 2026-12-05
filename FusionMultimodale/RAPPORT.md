@@ -1,6 +1,6 @@
 # Multimodal fusion engine – "Put that there"
 
-UPSSITECH SRI 5A – HCI – Design project Lab 3-5
+Multimodal human-machine interaction – Lab 3-5
 
 A French PDF version of this report, with the launch instructions, is available in [RAPPORT.pdf](RAPPORT.pdf).
 
@@ -168,31 +168,9 @@ produce an "I did not understand" feedback.
 
 ### State machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> ATTENTE
-    ATTENTE --> ATTENTE : CLIC / A3
-    ATTENTE --> COLLECTE : INFO / A1 A2 A6
-    ATTENTE --> ATTENTE_CLIC : INFO (designation) / A1 A2 A6
-    ATTENTE --> PRET : INFO (complete) / A1 A2 A6
-    COLLECTE --> COLLECTE : INFO / A1 A2 A6
-    COLLECTE --> ATTENTE_CLIC : INFO (designation) / A1 A2 A6
-    COLLECTE --> PRET : INFO (complete) / A1 A2 A6
-    COLLECTE --> COLLECTE : CLIC / A3
-    ATTENTE_CLIC --> ATTENTE_CLIC : CLIC (designation left) / A6
-    ATTENTE_CLIC --> COLLECTE : CLIC (incomplete) / A6
-    ATTENTE_CLIC --> PRET : CLIC (complete) / A6
-    ATTENTE_CLIC --> ATTENTE_CLIC : INFO / A1 A6
-    PRET --> PRET : INFO (option) / A1 A2 A6
-    PRET --> ATTENTE_CLIC : INFO (designation) / A1 A2 A6
-    PRET --> PRET : CLIC / A3
-    PRET --> ATTENTE : T_GRACE / A4 A5
-    COLLECTE --> ATTENTE : T_TIMEOUT / A5
-    ATTENTE_CLIC --> ATTENTE : T_TIMEOUT / A5
-    COLLECTE --> ATTENTE : ANNULER / A5
-    ATTENTE_CLIC --> ATTENTE : ANNULER / A5
-    PRET --> ATTENTE : ANNULER / A5
-```
+![State machine of the dialogue controller](automate.svg)
+
+Transitions with the same source and target states are drawn as one arrow (one line per transition).
 
 Special case: a **new action different** from the current one first executes the command if it is PRET
 (A4), otherwise abandons it (A5), then is processed as an `INFO` from ATTENTE.

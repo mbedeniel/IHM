@@ -64,7 +64,7 @@ cd FusionMultimodale; ..\.venv\Scripts\python.exe test_fusion.py     # fusion au
 cd NDollarRecognizer; ..\.venv\Scripts\python.exe test_ndollar.py    # $N recognizer, no Ivy
 ```
 
-To watch the bus while testing, `ivyprobe.py` from the course (`TP/Code/ivyprobe.py`) or the
+To watch the bus while testing, `ivyprobe.py` from the course or the
 Ivy visionneur can be connected to `127.255.255.255:2010`.
 
 ## Try

@@ -6,7 +6,7 @@
 #      Graphics Interface 2010, pp. 245-252.
 #      http://depts.washington.edu/acelab/proj/dollar/ndollar.html
 #
-# Python port written for the UPSSITECH SRI 5A IHM lab 2 (gestures).
+# Python port written for the IHM lab 2 (gestures).
 # It follows the pseudo-code of the paper (ndollar.pdf, appendix):
 #   - every multistroke template is expanded into all its unistroke
 #     permutations (stroke order x stroke direction, Heap's algorithm);

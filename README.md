@@ -1,4 +1,4 @@
-# IHM – Multimodal interaction labs (UPSSITECH SRI 5A)
+# IHM – Multimodal interaction labs
 
 Labs of the [IHM course](https://github.com/truillet/upssitech/tree/master/SRI/5A/IHM),
 all agents communicating over the [Ivy](https://github.com/truillet/ivy) software bus
